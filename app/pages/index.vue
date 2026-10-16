@@ -9,7 +9,7 @@ const saleItems = products.filter((p) => p.oldPrice && p.discount)
   <div class="home">
     <section class="hero">
       <h1>Музторг</h1>
-      <p class="lead">Аренда музыкальных инструментов — от гитар до синтезаторов</p>
+      <p class="lead">Аренда и покупка музыкальных инструментов — от гитар до синтезаторов</p>
       <NuxtLink to="/catalog" class="btn primary">Открыть каталог</NuxtLink>
     </section>
 
