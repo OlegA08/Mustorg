@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { totalQty } = useCart()
+const { items: compareItems } = useCompare()
 </script>
 
 <template>
@@ -8,7 +9,10 @@ const { totalQty } = useCart()
 
     <nav class="nav">
       <NuxtLink to="/catalog">Каталог</NuxtLink>
-      <NuxtLink to="/compare">Сравнить</NuxtLink>
+      <NuxtLink to="/compare">
+        Сравнить
+        <span v-if="compareItems.length" class="badge">{{ compareItems.length }}</span>
+      </NuxtLink>
       <NuxtLink to="/favorites">Избранное</NuxtLink>
       <NuxtLink to="/bookings">Брони</NuxtLink>
       <NuxtLink to="/cart">

@@ -2,7 +2,9 @@
 import { products } from '~/data/products'
 import { categories, getCategoryCount } from '~/data/categories'
 
-const saleItems = products.filter((p) => p.oldPrice && p.discount)
+const saleItems = computed(() => {
+  return (products || []).filter((p) => p && p.oldPrice && p.discount)
+})
 </script>
 
 <template>
@@ -19,8 +21,8 @@ const saleItems = products.filter((p) => p.oldPrice && p.discount)
         <NuxtLink to="/catalog" class="more">Все категории →</NuxtLink>
       </div>
       <ul class="cat-grid">
-        <li v-for="c in categories" :key="c.slug">
-          <CategoryCard :category="c" :count="getCategoryCount(c.slug, products)" />
+        <li v-for="c in categories" :key="c?.slug">
+          <CategoryCard v-if="c" :category="c" :count="getCategoryCount(c.slug, products)" />
         </li>
       </ul>
     </section>
@@ -31,8 +33,8 @@ const saleItems = products.filter((p) => p.oldPrice && p.discount)
         <NuxtLink to="/catalog?sale=1" class="more">Все акции →</NuxtLink>
       </div>
       <ul class="sale-grid">
-        <li v-for="p in saleItems" :key="p.id">
-          <SaleCard :product="p" />
+        <li v-for="p in saleItems" :key="p?.id">
+          <SaleCard v-if="p" :product="p" />
         </li>
       </ul>
     </section>
@@ -48,7 +50,6 @@ const saleItems = products.filter((p) => p.oldPrice && p.discount)
   gap: 40px;
   padding: 0 16px 40px;
 }
-
 
 .hero {
   padding: 32px 0 8px;
@@ -75,7 +76,6 @@ const saleItems = products.filter((p) => p.oldPrice && p.discount)
   background: #c92f3b;
 }
 
-/* BLOCK */
 .block {
   display: flex;
   flex-direction: column;
@@ -99,7 +99,6 @@ const saleItems = products.filter((p) => p.oldPrice && p.discount)
   color: #e63946;
 }
 
-/* GRIDS */
 .cat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -107,7 +106,13 @@ const saleItems = products.filter((p) => p.oldPrice && p.discount)
   list-style: none;
   padding: 0;
   margin: 0;
+  align-items: stretch;
 }
+.cat-grid li {
+  display: flex;
+  flex-direction: column;
+}
+
 .sale-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -115,5 +120,10 @@ const saleItems = products.filter((p) => p.oldPrice && p.discount)
   list-style: none;
   padding: 0;
   margin: 0;
+  align-items: stretch;
+}
+.sale-grid li {
+  display: flex;
+  flex-direction: column;
 }
 </style>

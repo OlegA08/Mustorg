@@ -16,6 +16,7 @@ const onAdd = () => {
   <article class="sale-card">
     <NuxtLink :to="`/product/${product.id}`" class="link">
       <div class="thumb">
+        <img v-if="product.image" :src="product.image" :alt="product.name" class="image" />
         <span v-if="product.discount" class="badge">−{{ product.discount }}%</span>
       </div>
       <p class="name">{{ product.name }}</p>
@@ -25,6 +26,7 @@ const onAdd = () => {
           {{ product.oldPrice.toLocaleString('ru-RU') }} ₽
         </span>
       </div>
+      <p class="seller">{{ product.seller }}</p>
     </NuxtLink>
     <button class="btn" @click="onAdd">
       {{ added ? ' Добавлено' : 'В корзину' }}
@@ -52,6 +54,12 @@ const onAdd = () => {
   background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
   border-radius: 8px;
   margin-bottom: 10px;
+  overflow: hidden;
+}
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .badge {
   position: absolute;
@@ -87,6 +95,11 @@ const onAdd = () => {
   font-size: 13px;
   color: #999;
   text-decoration: line-through;
+}
+.seller {
+  font-size: 12px;
+  color: #999;
+  margin: 4px 0 0;
 }
 .btn {
   padding: 8px;
